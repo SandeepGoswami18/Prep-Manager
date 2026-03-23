@@ -1,22 +1,31 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: PrepArena DSA Engine API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: simulate
+    description: Algorithm simulation
+  - name: explain
+    description: Explanation generation
+  - name: compare
+    description: Algorithm comparison
+  - name: progress
+    description: User progress tracking
+  - name: problems
+    description: Practice problems
+
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +33,116 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /simulate:
+    post:
+      operationId: simulateAlgorithm
+      tags: [simulate]
+      summary: Simulate an algorithm step-by-step
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SimulateRequest"
+      responses:
+        "200":
+          description: Simulation steps
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SimulateResponse"
+
+  /explain:
+    post:
+      operationId: explainAlgorithm
+      tags: [explain]
+      summary: Generate Hinglish explanation for a step
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ExplainRequest"
+      responses:
+        "200":
+          description: Explanation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ExplainResponse"
+
+  /compare:
+    post:
+      operationId: compareAlgorithms
+      tags: [compare]
+      summary: Compare two algorithms side-by-side
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CompareRequest"
+      responses:
+        "200":
+          description: Comparison results
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CompareResponse"
+
+  /progress:
+    get:
+      operationId: getProgress
+      tags: [progress]
+      summary: Get user progress
+      responses:
+        "200":
+          description: User progress data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserProgress"
+    post:
+      operationId: updateProgress
+      tags: [progress]
+      summary: Update user progress after completing an algorithm
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateProgressRequest"
+      responses:
+        "200":
+          description: Updated progress
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserProgress"
+
+  /problems:
+    get:
+      operationId: getProblems
+      tags: [problems]
+      summary: Get practice problems
+      parameters:
+        - name: category
+          in: query
+          schema:
+            type: string
+        - name: difficulty
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of practice problems
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProblemsResponse"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +153,231 @@ components:
       required:
         - status
 
+    SimulateRequest:
+      type: object
+      properties:
+        algorithm:
+          type: string
+          description: Algorithm identifier (e.g. "bubble_sort", "binary_search", "bfs")
+        input:
+          type: array
+          items: {}
+          description: Input data for the algorithm
+        options:
+          type: object
+          additionalProperties: true
+          description: Additional options (e.g. target for binary search)
+      required:
+        - algorithm
+        - input
+
+    SimulationStep:
+      type: object
+      properties:
+        stepIndex:
+          type: integer
+        description:
+          type: string
+        hinglishExplanation:
+          type: string
+        state:
+          type: object
+          additionalProperties: true
+        highlights:
+          type: array
+          items:
+            type: integer
+        variables:
+          type: object
+          additionalProperties: true
+        pointers:
+          type: object
+          additionalProperties: true
+        callStack:
+          type: array
+          items:
+            type: string
+        treeState:
+          type: object
+          additionalProperties: true
+        graphState:
+          type: object
+          additionalProperties: true
+        code:
+          type: string
+        activeLine:
+          type: integer
+      required:
+        - stepIndex
+        - description
+        - hinglishExplanation
+        - state
+        - highlights
+        - variables
+
+    SimulateResponse:
+      type: object
+      properties:
+        algorithm:
+          type: string
+        steps:
+          type: array
+          items:
+            $ref: "#/components/schemas/SimulationStep"
+        totalSteps:
+          type: integer
+        timeComplexity:
+          type: string
+        spaceComplexity:
+          type: string
+        metadata:
+          type: object
+          additionalProperties: true
+      required:
+        - algorithm
+        - steps
+        - totalSteps
+        - timeComplexity
+        - spaceComplexity
+
+    ExplainRequest:
+      type: object
+      properties:
+        algorithm:
+          type: string
+        stepDescription:
+          type: string
+        variables:
+          type: object
+          additionalProperties: true
+      required:
+        - algorithm
+        - stepDescription
+
+    ExplainResponse:
+      type: object
+      properties:
+        explanation:
+          type: string
+        hinglish:
+          type: string
+      required:
+        - explanation
+        - hinglish
+
+    CompareRequest:
+      type: object
+      properties:
+        algorithm1:
+          type: string
+        algorithm2:
+          type: string
+        input:
+          type: array
+          items: {}
+      required:
+        - algorithm1
+        - algorithm2
+        - input
+
+    CompareResponse:
+      type: object
+      properties:
+        algorithm1:
+          $ref: "#/components/schemas/SimulateResponse"
+        algorithm2:
+          $ref: "#/components/schemas/SimulateResponse"
+        comparison:
+          type: object
+          properties:
+            winner:
+              type: string
+            timeComplexityRatio:
+              type: string
+            stepsRatio:
+              type: number
+          required:
+            - winner
+            - timeComplexityRatio
+            - stepsRatio
+      required:
+        - algorithm1
+        - algorithm2
+        - comparison
+
+    UserProgress:
+      type: object
+      properties:
+        xp:
+          type: integer
+        level:
+          type: integer
+        streak:
+          type: integer
+        completedAlgorithms:
+          type: array
+          items:
+            type: string
+        lastActiveDate:
+          type: string
+      required:
+        - xp
+        - level
+        - streak
+        - completedAlgorithms
+
+    UpdateProgressRequest:
+      type: object
+      properties:
+        algorithm:
+          type: string
+        xpEarned:
+          type: integer
+      required:
+        - algorithm
+        - xpEarned
+
+    Problem:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        difficulty:
+          type: string
+          enum: [easy, medium, hard]
+        category:
+          type: string
+        examples:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        hints:
+          type: array
+          items:
+            type: string
+        relatedAlgorithm:
+          type: string
+      required:
+        - id
+        - title
+        - description
+        - difficulty
+        - category
+
+    ProblemsResponse:
+      type: object
+      properties:
+        problems:
+          type: array
+          items:
+            $ref: "#/components/schemas/Problem"
+        total:
+          type: integer
+      required:
+        - problems
+        - total

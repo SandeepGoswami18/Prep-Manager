@@ -1,0 +1,19 @@
+packages:
+  "framer-motion": "For smooth step-by-step algorithm visualization and page transitions"
+  "@monaco-editor/react": "For the live code editor panel in the visualizer"
+  "recharts": "For rendering progress charts, XP history, and time complexity graphs"
+  "clsx": "Utility for constructing className strings conditionally"
+  "tailwind-merge": "Utility for merging tailwind classes without conflicts"
+
+images:
+  - path: "artifacts/prep-arena/public/images/hero-bg.png"
+    description: "Dark, moody abstract background with glowing neon purple and indigo geometric shapes, cyber-grid patterns, deep depth of field, high quality, 4k"
+    aspect_ratio: "16:9"
+  - path: "artifacts/prep-arena/public/images/algo-abstract.png"
+    description: "Abstract 3D representation of a data structure, like a glowing neon purple binary tree or graph structure floating in a dark void"
+    aspect_ratio: "1:1"
+
+notes:
+  - Using generated Orval hooks from @workspace/api-client-react for API calls
+  - Implementing local client-side algorithm simulation generator for smooth framer-motion animations
+  - Theme is dark neon professional with vibrant purple accents

@@ -1,0 +1,258 @@
+Build a complete full-stack web application called "PrepArena DSA Engine" — an all-in-one platform for learning, visualizing, and practicing Data Structures and Algorithms.
+
+---
+
+## 🌐 TECH STACK:
+
+Frontend:
+
+* React (Vite)
+* Tailwind CSS (dark theme with purple glow)
+* Framer Motion (animations)
+* Monaco Editor (code editor)
+
+Backend:
+
+* Node.js + Express
+
+Visualization:
+
+* SVG / Canvas / D3.js
+
+---
+
+## 🎯 CORE GOAL:
+
+User should be able to:
+
+* Learn any DSA concept
+* Visualize step-by-step execution
+* Run code with explanation
+* See internal working (stack, recursion, pointers)
+* Practice problems
+
+---
+
+# 🧠 ALL DSA CONCEPTS (MUST IMPLEMENT)
+
+## 🔢 Arrays:
+
+* Traversal
+* Two Pointer
+* Sliding Window
+* Prefix Sum
+* Kadane’s Algorithm
+
+## 🔗 Linked List:
+
+* Singly, Doubly
+* Reverse LL
+* Cycle detection
+* Merge two lists
+
+## 📚 Stack & Queue:
+
+* Stack (push/pop)
+* Queue / Circular Queue
+* Monotonic Stack
+* Next Greater Element
+
+## 🌳 Trees:
+
+* Binary Tree
+* BST
+* Traversals (Inorder, Preorder, Postorder)
+* Level Order (BFS)
+* LCA
+* Diameter
+
+## 🌐 Graphs:
+
+* BFS / DFS
+* Topological Sort
+* Dijkstra
+* Cycle Detection
+* Union Find (DSU)
+
+## 🔁 Recursion & Backtracking:
+
+* Subsets
+* Permutations
+* N-Queens
+* Sudoku Solver
+
+## 🔍 Searching & Sorting:
+
+* Binary Search
+* All sorting algorithms
+
+## 🧮 Dynamic Programming:
+
+* Fibonacci
+* Knapsack
+* LCS
+* DP on grids
+
+## 🧠 Bit Manipulation:
+
+* Basic operations
+* XOR tricks
+
+## 📊 Heap / Priority Queue:
+
+* Min/Max heap
+* Heap sort
+
+---
+
+# 🎬 VISUALIZATION FEATURES
+
+## 1. Step-by-Step Animation Engine:
+
+* Show each step
+* Highlight active elements
+* Maintain history
+* Allow step forward/back
+
+## 2. Data Structure Views:
+
+* Array → bars
+* Tree → nodes
+* Graph → nodes + edges
+* Stack → vertical
+* Linked list → arrows
+
+## 3. Recursion Visualization:
+
+* Show recursion tree
+* Show call stack
+* Expand/collapse calls
+
+---
+
+# 💻 CODE EXECUTION SYSTEM
+
+* User can paste code (C++ / Java / Python)
+* Parse logic and simulate execution (basic level)
+* Highlight executing line
+* Sync with animation
+
+---
+
+# 🧠 EXPLANATION ENGINE (IMPORTANT)
+
+* For every step generate Hinglish explanation:
+  Example:
+  "Yaha hum pivot choose kar rahe hain quick sort ke liye"
+
+---
+
+# 📊 DRY RUN TABLE
+
+Auto generate:
+Step | Variables | State
+
+---
+
+# 🎮 CONTROLS
+
+* Play / Pause
+* Next / Previous step
+* Speed control
+* Restart
+
+---
+
+# ⚔️ COMPARE MODE
+
+* Run 2 algorithms side-by-side
+* Show:
+
+  * Time complexity
+  * Steps count
+
+---
+
+# ❌ DEBUG MODE
+
+* Highlight:
+
+  * Infinite loop
+  * Wrong condition
+  * Edge case issues
+
+---
+
+# 🧪 PRACTICE SECTION
+
+* Show DSA problems
+* User solves → visualize solution
+
+---
+
+# 🏆 GAMIFICATION
+
+* XP system
+* Levels (Easy → Hard)
+* Streak tracking
+
+---
+
+# 🌐 EXTRA FEATURES
+
+* Save progress
+* Share visualization link
+* Random test case generator
+* Dark/light toggle
+
+---
+
+# 🎨 UI DESIGN
+
+* Dark grid background
+* Purple neon glow
+* Smooth transitions
+* Layout:
+
+  * Left: Code
+  * Center: Visualization
+  * Bottom: Explanation + Dry Run
+
+---
+
+# 🧩 BACKEND API
+
+* /simulate → returns steps
+* /explain → returns explanation
+* /compare → compare algorithms
+
+---
+
+# 📁 PROJECT STRUCTURE
+
+/client → React frontend
+/server → Express backend
+
+---
+
+# 🚀 FINAL OUTPUT
+
+User enters:
+
+* Code OR Input OR Problem
+
+Clicks:
+👉 "Visualize"
+
+System shows:
+
+* Step-by-step animation
+* Code execution
+* Explanation
+* Dry run
+* Recursion tree (if applicable)
+
+---
+
+Make the UI extremely smooth, animations clean, and code modular.
+Ensure scalability so more algorithms can be added later.
